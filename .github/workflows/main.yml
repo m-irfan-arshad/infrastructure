@@ -7,7 +7,7 @@ on:
 jobs:
 
   deploy-dev:
-    name: Deploy to testing
+    name: Deploy to dev
     environment:
       name: dev
     if: github.event.ref == 'refs/heads/test'
