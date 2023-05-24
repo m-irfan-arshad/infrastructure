@@ -1,0 +1,16 @@
+name: Deploy to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+
+  deployDev:
+    name: Deploy to Dev
+    runs-on: ubuntu-latest
+    environment: Dev
+
+    steps:
+      - run: echo Deploy to production using ${{ secrets.mysecret_stage }}

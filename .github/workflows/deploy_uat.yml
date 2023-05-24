@@ -1,0 +1,16 @@
+name: Deploy to UAT
+
+on:
+  workflow_dispatch:
+    branches:
+      - main
+
+jobs:
+
+  deploy-uat:
+    name: Deploy to uat
+    runs-on: ubuntu-latest
+    environment: uat
+
+    steps:
+      - run: echo Deploy to production using ${{ secrets.mysecret_stage }}
