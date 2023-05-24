@@ -1,0 +1,16 @@
+name: Deploy to QA
+
+on:
+  pull_request:
+    branches:
+      - qa
+
+jobs:
+
+  pull_request_workflow:
+    name: Deploy to QA
+    runs-on: ubuntu-latest
+    environment: qa
+
+    steps:
+      - run: echo Deploy to qa using ${{ secrets.mysecret_stage }}
