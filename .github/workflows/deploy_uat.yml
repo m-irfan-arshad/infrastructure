@@ -3,7 +3,7 @@ name: Deploy to UAT
 on:
   workflow_dispatch:
     branches:
-      - main
+      - uat
 
 jobs:
 
