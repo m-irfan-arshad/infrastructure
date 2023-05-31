@@ -19,12 +19,11 @@ foreach ($channel in $channels) {
     echo "Source: $sourcePath"
     echo "Destination: $destinationPath"
 
-
     # Check if the destination path exists, and create the folder if it doesn't
     if (-not (Test-Path $destinationPath)) {
+        echo "Destination path does not exist. Creating..."
         New-Item -ItemType Directory -Path $destinationPath | Out-Null
     }
-
 
     # Get all subfolders in the source path that were last written to over a week ago
     $foldersToMove = Get-ChildItem $sourcePath -Directory | Where-Object {$_.LastWriteTime -lt (Get-Date).AddDays(-7)}
@@ -35,8 +34,6 @@ foreach ($channel in $channels) {
         # Construct the name and path of the zip file for this folder
         $zipFileName = "{0}.zip" -f $folder.Name
         $zipFilePath = Join-Path $sourcePath $zipFileName
-     
-
         
         # Create a zip file containing all the contents of the current folder
         Compress-Archive -Path $folder.FullName -DestinationPath $zipFilePath
