@@ -27,7 +27,7 @@ foreach ($channel in $channels) {
     if (-not (Test-Path $destinationPath)) {
         $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
 		echo "$Stamp Destination path does not exist. Creating..."
-        New-Item -ItemType Directory -Path $destinationPath | Out-Null
+        New-Item -ItemType Directory -Path $destinationPath
     }
 
     # Get all subfolders in the source path that were last written to over a week ago
