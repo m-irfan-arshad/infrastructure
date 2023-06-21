@@ -46,15 +46,21 @@ foreach ($channel in $channels) {
 		echo "$Stamp Compressing to: $zipFilePath"
 		Compress-Archive -Path $folder.FullName -DestinationPath $zipFilePath
         
-        # Move the zip file to the destination path
-        $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
-		echo "$Stamp Moving to: $destinationPath"
-		Move-Item $zipFilePath -Destination $destinationPath -Force
+        if ((Get-ChildItem $zipFilePath).Length -gt 0) {
+            # Move the zip file to the destination path
+            $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
+		    echo "$Stamp Moving to: $destinationPath"
+		    Move-Item $zipFilePath -Destination $destinationPath -Force
         
-        # Delete the original folder (and all its contents) to free up space
-		$Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
-		echo "$Stamp Deleting original folder: $folder.FullName"
-		Remove-Item $folder.FullName -Recurse -Force
+            # Delete the original folder (and all its contents) to free up space
+		    $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
+		    echo "$Stamp Deleting original folder: $folder.FullName"
+		    Remove-Item $folder.FullName -Recurse -Force
+        }
+        else {
+            $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
+            echo "$Stamp Zip file is empty. Skipping deletion of original folder: $folder.FullName"
+        }
     }
 
 }
