@@ -44,9 +44,10 @@ foreach ($channel in $channels) {
         # Create a zip file containing all the contents of the current folder
         $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
 		echo "$Stamp Compressing to: $zipFilePath"
-		Compress-Archive -Path $folder.FullName -DestinationPath $zipFilePath
+		Compress-Archive -Path $folder.FullName -DestinationPath $zipFilePath -Force
         
-        if ((Get-ChildItem $zipFilePath).Length -gt 0) {
+        # Check if the zipping process was successful
+        if ($? -eq "True") {
             # Move the zip file to the destination path
             $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
 		    echo "$Stamp Moving to: $destinationPath"
@@ -59,7 +60,7 @@ foreach ($channel in $channels) {
         }
         else {
             $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
-            echo "$Stamp Zip file is empty. Skipping deletion of original folder: $folder.FullName"
+            echo "$Stamp Zip file creation failed. Source Folder not deleted. Details: $zipError"
         }
     }
 
