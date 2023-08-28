@@ -13,8 +13,7 @@ try {
     $Today = Get-Date
 
     #calc date from last week
-    #$WeekAgo = $Today.AddDays(-7).ToString("yyyy\\MM")
-    $WeekAgo = $Today.AddMinutes(-1).ToString("yyyy\\MM")
+    $WeekAgo = $Today.AddDays(-7).ToString("yyyy\\MM")
 
     # Define source and destination paths
     $rootSourcePath = "E:\nyu-hl7-messages\hl7\prod\"
@@ -40,8 +39,7 @@ try {
         }
 
         # Get all subfolders in the source path that were last written to over a week ago
-        #$foldersToMove = Get-ChildItem $sourcePath -Directory | Where-Object {$_.LastWriteTime -lt (Get-Date).AddDays(-7)}
-        $foldersToMove = Get-ChildItem $sourcePath -Directory | Where-Object {$_.LastWriteTime -lt (Get-Date).AddMinutes(-1)}
+        $foldersToMove = Get-ChildItem $sourcePath -Directory | Where-Object {$_.LastWriteTime -lt (Get-Date).AddDays(-7)}
         $Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
         echo "$Stamp Days to move: $foldersToMove"
 
