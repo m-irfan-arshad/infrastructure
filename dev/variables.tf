@@ -1,10 +1,4 @@
 # GCP Project Configuration
-variable "project_id" {
-  description = "The ID of the Google Cloud project"
-  type        = string
-  default     = "mt-hp-s-dev-b7e1"  # Replace with your actual project ID
-}
-
 variable "region" {
   description = "The default region for Google Cloud resources"
   type        = string
