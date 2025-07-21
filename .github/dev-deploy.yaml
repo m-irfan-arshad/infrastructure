@@ -1,0 +1,29 @@
+name: Dev Deploy
+
+on:
+  push:
+    branches:
+      - main
+jobs:
+  dev-init-terraform:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - uses: 'actions/checkout@v4'
+
+    - uses: 'google-github-actions/auth@v2'
+      with:
+        project_id: '${{ secrets.DEV_GCP_PROJECT_ID }}'
+        workload_identity_provider: '${{ secrets.DEV_WIP_GCP_SECRET }}'
+
+    - name: Initialize Terraform
+      uses: hashicorp/setup-terraform@v3
+
+    - name: Terraform Init
+      run: terraform init
+
+    - name: Terraform Plan
+      run: terraform plan
