@@ -28,7 +28,11 @@ jobs:
       uses: hashicorp/setup-terraform@v3
 
     - name: Terraform Init
-      run: terraform init
+      run: |
+        cd dev
+        terraform init
 
     - name: Terraform Plan
-      run: terraform plan
+      run: |
+        cd dev
+        terraform plan
