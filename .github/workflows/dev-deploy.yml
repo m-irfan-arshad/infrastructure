@@ -21,8 +21,8 @@ jobs:
 
     - uses: 'google-github-actions/auth@v2'
       with:
+        project_id: '${{ secrets.DEV_GCP_PROJECT_ID }}'
         workload_identity_provider: '${{ secrets.DEV_WIP_GCP_SECRET }}'
-        service_account: '${{ secrets.DEV_GCP_SERVICE_ACCOUNT }}'
 
     - name: Initialize Terraform
       uses: hashicorp/setup-terraform@v3
