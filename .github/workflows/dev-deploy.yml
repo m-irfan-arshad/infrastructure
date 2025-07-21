@@ -35,4 +35,4 @@ jobs:
     - name: Terraform Plan
       run: |
         cd dev
-        terraform plan
+        terraform plan -out=tfplan
