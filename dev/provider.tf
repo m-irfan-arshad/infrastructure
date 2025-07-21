@@ -6,3 +6,10 @@ terraform {
     }
   }
 }
+
+provider "google" {
+  # Configuration options
+  region = var.region
+  project_id = var.project_id
+  zone = var.zone
+}

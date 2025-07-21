@@ -1,11 +1,16 @@
 name: Dev Deploy
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
+    paths:
+      - 'dev/**'
+
 jobs:
-  dev-init-terraform:
+  dev-terraform-init-and-plan:
+    name: Dev Terraform Init and Plan
     runs-on: ubuntu-latest
     permissions:
       contents: 'read'
