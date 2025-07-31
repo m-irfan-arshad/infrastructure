@@ -29,3 +29,44 @@ variable "common_tags" {
     Repository  = "infrastructure"
   }
 }
+
+### VPC Variables ###
+variable "network_name" {
+  description = "The name of the network"
+  type        = string
+}
+
+variable "project_id" {
+  description = "The ID of the project"
+  type        = string
+}
+
+variable "public_subnet_name" {
+  description = "The name of the public subnet"
+  type        = string
+}
+
+variable "public_subnet_ip" {
+  description = "The IP range for the public subnet"
+  type        = string
+}
+
+variable "public_subnet_region" {
+  description = "The region for the public subnet"
+  type        = string
+}
+
+variable "private_subnet_name" {
+  description = "The name of the private subnet"
+  type        = string
+}
+
+variable "private_subnet_ip" {
+  description = "The IP range for the private subnet"
+  type        = string
+} 
+
+variable "private_subnet_region" {
+  description = "The region for the private subnet"
+  type        = string
+}
