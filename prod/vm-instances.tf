@@ -9,7 +9,7 @@ resource "google_compute_address" "vm_static_ip" {
 }
 # Create VM instance in the public subnet with the reserved static IP
 resource "google_compute_instance" "presidio_prod_vm" {
-  name         = "medtel-prod-presidio-vm"
+  name         = "presidio-medtel-prod-unattented"
   machine_type = "e2-standard-8"
   zone         = var.zone
   project      = var.project_id
@@ -22,6 +22,11 @@ resource "google_compute_instance" "presidio_prod_vm" {
       size  = 75
       type  = "pd-standard"
     }
+  }
+
+  attached_disk {
+    source      = google_compute_region_disk.presidio_prod_unattended_shared_disk.self_link
+    mode        = "READ_WRITE"  # or "READ_ONLY"
   }
 
   # Network interface - connect to public subnet with static external IP
@@ -63,3 +68,21 @@ resource "google_compute_instance" "presidio_prod_vm" {
   }
 }
 ###################################################
+# Shared Disk for Presidio Prod Unattended VM #
+###################################################
+resource "google_compute_region_disk" "presidio_prod_unattended_shared_disk" {
+  name          = "presidio-prod-shared-disk"
+  project       = var.project_id
+  type          = "pd-balanced"  # or pd-ssd, pd-balanced
+  region        = var.region
+  replica_zones = ["us-central1-a", "us-central1-b"]
+  size          = 10  # Size in GB
+  labels = {
+    name = "presidio-prod-shared-disk"
+    type = "shared-disk"
+    environment = "prod"
+    managedby   = "terraform"
+    project     = "medtel"
+    repository  = "infrastructure"
+  }
+}
